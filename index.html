@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PORTFOLIO | 디자이너 포트폴리오</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Pretendard only -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: {
+              50: '#FAF9F6',
+              100: '#F4F1EA',
+              200: '#E8E2D5',
+              300: '#DDD4C1',
+            }
+          },
+          fontFamily: {
+            sans: ['"Pretendard"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: 'Pretendard', sans-serif;
+    }
+    .tab-content {
+      display: none;
+      opacity: 0;
+      transition: opacity 0.4s ease-in-out;
+    }
+    .tab-content.active {
+      display: block;
+      opacity: 1;
+    }
+    /* 확장된 돋보기 렌즈 스타일 (230px) */
+    .img-zoom-container {
+      position: relative;
+      overflow: hidden;
+      cursor: crosshair;
+    }
+    .img-zoom-lens {
+      position: absolute;
+      border: 2.5px solid #000;
+      background-repeat: no-repeat;
+      pointer-events: none;
+      display: none;
+      width: 230px;
+      height: 230px;
+      border-radius: 50%;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+      z-index: 20;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-ivory-100 text-slate-900 font-sans antialiased flex flex-col justify-between selection:bg-black selection:text-white">
+
+  <!-- ================= GNB / NAVIGATION ================= -->
+  <nav class="sticky top-0 z-50 bg-ivory-100/90 backdrop-blur-md border-b border-black/10 px-6 py-3.5 md:px-12 flex items-center justify-between">
+    <!-- 왼쪽 상단 브랜드 마크 로고 -->
+    <a href="javascript:void(0)" onclick="switchTab('about')" class="flex items-center group">
+      <img 
+        src="./image/로고.png" 
+        alt="이수민 브랜드 로고" 
+        onerror="if(!this.dataset.tried){this.dataset.tried=true; this.src='./image/로고.jpg';}else{this.style.display='none'; document.getElementById('logo-fallback').style.display='inline-block';}"
+        class="h-14 md:h-16 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+      />
+      <span id="logo-fallback" style="display:none;" class="font-bold tracking-widest text-lg">DESIGNER PORTFOLIO</span>
+    </a>
+
+    <div class="flex items-center space-x-2 md:space-x-4 font-medium text-sm md:text-base">
+      <button 
+        id="btn-about"
+        onclick="switchTab('about')" 
+        class="px-4 py-2 rounded-full transition-all duration-300 border border-black bg-black text-ivory-50 shadow-sm">
+        나의 소개
+      </button>
+      <button 
+        id="btn-works"
+        onclick="switchTab('works')" 
+        class="px-4 py-2 rounded-full transition-all duration-300 border border-transparent hover:border-black/30 text-slate-700">
+        나의 작품
+      </button>
+    </div>
+  </nav>
+
+  <!-- ================= MAIN CONTENT AREA ================= -->
+  <main class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 md:px-8 py-8 md:py-12">
+
+    <!-- ---------------- PAGE 1: 나의 소개 (ABOUT ME) ---------------- -->
+    <section id="tab-about" class="tab-content active space-y-12">
+      
+      <!-- 히어로 프로필 카드 -->
+      <div class="bg-white rounded-3xl p-6 sm:p-10 md:p-12 shadow-lg border border-black/5 grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-center">
+        
+        <div class="md:col-span-5 flex flex-col items-center">
+          <div class="relative w-64 sm:w-72 aspect-[3/4] rounded-2xl overflow-hidden shadow-xl border-4 border-ivory-100 bg-ivory-50 group">
+            <img 
+              src="image/프로필.jpg" 
+              alt="디자이너 프로필" 
+              loading="lazy"
+              onerror="this.onerror=null; this.src='image/프로필.png';"
+              class="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-500"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-60"></div>
+            <span class="absolute bottom-4 left-4 text-xs text-ivory-100 bg-black/60 backdrop-blur-md px-3 py-1 rounded-full">
+              Industrial & Spatial Designer
+            </span>
+          </div>
+        </div>
+
+        <div class="md:col-span-7 space-y-6 text-left">
+          <div class="space-y-2 border-b border-black/10 pb-6">
+            <span class="text-xs font-bold tracking-widest text-slate-500 uppercase">Profile & Vision</span>
+            <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold text-black leading-tight">
+              창의적인 가치를 디자인하는<br/>디자이너입니다.
+            </h1>
+          </div>
+
+          <p class="text-slate-700 leading-relaxed text-base sm:text-lg break-keep">
+            공간과 제품의 경계를 넘어 사용자에게 정서적 교감과 기능적 명확성을 제공하는 디자인을 탐구합니다. 
+            주변 환경과의 조화를 고려한 인프라·공간 설계부터 손끝에서 느껴지는 정교한 유저 익스피리언스 제품까지, 치열한 분석과 감각적인 조형미로 완성도 높은 디자인 솔루션을 제안합니다.
+          </p>
+
+          <!-- 신상정보가 담긴 통합 카드 영역 -->
+          <div class="p-5 rounded-2xl bg-ivory-100/70 border border-black/5 space-y-3">
+            <h3 class="text-xs font-bold tracking-wider text-slate-500 uppercase border-b border-black/10 pb-2">PERSONAL INFORMATION</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+              <div><span class="font-semibold text-slate-500">이름:</span> <span class="text-black font-medium">이수민</span></div>
+              <div><span class="font-semibold text-slate-500">대학:</span> <span class="text-black font-medium">신라대학교</span></div>
+              <div><span class="font-semibold text-slate-500">학과:</span> <span class="text-black font-medium">산업디자인학과</span></div>
+              <div><span class="font-semibold text-slate-500">연락처:</span> <span class="text-black font-medium">010-2239-2303</span></div>
+              <div class="sm:col-span-2"><span class="font-semibold text-slate-500">이메일:</span> <span class="text-black font-medium">abc010223923p3@gmail.com</span></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ================= GUESTBOOK COMMENT SECTION ================= -->
+      <section class="bg-white rounded-3xl p-6 sm:p-10 shadow-lg border border-black/5 space-y-8">
+        <div class="border-b border-black/10 pb-4">
+          <span class="inline-block px-3 py-1 bg-black text-ivory-50 text-xs font-bold tracking-widest rounded-full mb-2">
+            GUESTBOOK
+          </span>
+          <h3 class="text-2xl sm:text-3xl font-bold text-black">방명록 & 디자이너에게 메시지 남기기</h3>
+        </div>
+
+        <!-- 댓글 작성 폼 -->
+        <form id="comment-form" onsubmit="submitComment(event)" class="space-y-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">작성자 닉네임</label>
+            <input type="text" id="comment-author" placeholder="이름 또는 닉네임" required class="w-full px-4 py-2.5 rounded-xl border border-black/10 bg-ivory-50 focus:outline-none focus:border-black text-sm transition-all" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">댓글 내용</label>
+            <textarea id="comment-text" rows="3" placeholder="디자이너에게 전하고 싶은 응원의 메시지를 남겨주세요..." required class="w-full px-4 py-2.5 rounded-xl border border-black/10 bg-ivory-50 focus:outline-none focus:border-black text-sm transition-all resize-none"></textarea>
+          </div>
+          <div class="flex justify-end">
+            <button type="submit" id="btn-submit-comment" class="px-6 py-2.5 bg-black text-ivory-50 text-xs sm:text-sm font-semibold rounded-xl hover:bg-slate-800 transition-all shadow-sm cursor-pointer">
+              댓글 등록하기
+            </button>
+          </div>
+        </form>
+
+        <!-- 등록된 댓글 목록 -->
+        <div id="comment-list" class="space-y-3 pt-4 border-t border-black/10">
+          <p class="text-xs text-slate-400 text-center py-4">댓글을 불러오는 중입니다...</p>
+        </div>
+      </section>
+
+    </section>
+
+    <!-- ---------------- PAGE 2: 나의 작품 (WORKS) ---------------- -->
+    <section id="tab-works" class="tab-content space-y-12">
+      
+      <div class="text-center space-y-3 pb-4 border-b border-black/10">
+        <span class="text-xs font-bold tracking-widest text-slate-500 uppercase">Selected Projects</span>
+        <h2 class="text-3xl sm:text-4xl font-bold text-black">나의 대표 작품</h2>
+        <p class="text-slate-600 text-sm sm:text-base">원하는 작품을 선택하여 판넬 상세 분석과 목업 프레젠테이션을 확인하세요</p>
+      </div>
+
+      <!-- 작품 선택 메뉴 (2개 작품 분리) -->
+      <div id="works-menu" class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <!-- 메뉴 01: 공간디자인 -->
+        <button
+          type="button"
+          onclick="openProject('project-1')"
+          class="text-left bg-white rounded-3xl p-6 sm:p-8 shadow-lg border border-black/5 hover:border-black transition-all duration-300 group flex flex-col justify-between space-y-6 cursor-pointer"
+        >
+          <div class="space-y-4">
+            <div class="aspect-[16/10] rounded-2xl overflow-hidden bg-ivory-50 border border-black/5">
+              <img
+                src="image/목업1.jpg"
+                alt="삼락생태공원 오픈형 전망대 미리보기"
+                loading="lazy"
+                onerror="this.onerror=null; this.src='image/판넬1.jpg';"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+            </div>
+            <div class="space-y-2">
+              <span class="inline-block px-3 py-1 bg-black text-ivory-50 text-xs font-bold tracking-widest rounded-full">
+                PROJECT 01 · SPATIAL DESIGN
+              </span>
+              <h3 class="text-2xl font-bold text-black group-hover:underline">
+                공간디자인 : 삼락생태공원 오픈형 전망대
+              </h3>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                판넬 전체보기, 세부 분석, 3D 전망대 모델링, 시간대별 경관 시뮬레이션 및 목업 전시 보기
+              </p>
+            </div>
+          </div>
+          <div class="pt-4 border-t border-black/10 flex items-center justify-between text-sm font-bold text-black">
+            <span>작품 상세 보기</span>
+            <span class="transition-transform duration-300 group-hover:translate-x-1">→</span>
+          </div>
+        </button>
+
+        <!-- 메뉴 02: 제품디자인 -->
+        <button
+          type="button"
+          onclick="openProject('project-2')"
+          class="text-left bg-white rounded-3xl p-6 sm:p-8 shadow-lg border border-black/5 hover:border-black transition-all duration-300 group flex flex-col justify-between space-y-6 cursor-pointer"
+        >
+          <div class="space-y-4">
+            <div class="aspect-[16/10] rounded-2xl overflow-hidden bg-ivory-50 border border-black/5">
+              <img
+                src="image/렌더링.png"
+                alt="WrinkleCARE 휴대용 다목적 다리미 미리보기"
+                loading="lazy"
+                onerror="this.onerror=null; this.src='image/렌더링.jpg';"
+                class="w-full h-full object-contain p-3 group-hover:scale-105 transition-transform duration-500"
+              />
+            </div>
+            <div class="space-y-2">
+              <span class="inline-block px-3 py-1 bg-black text-ivory-50 text-xs font-bold tracking-widest rounded-full">
+                PROJECT 02 · PRODUCT DESIGN
+              </span>
+              <h3 class="text-2xl font-bold text-black group-hover:underline">
+                제품디자인 : WrinkleCARE 휴대용 다목적 다리미
+              </h3>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                판넬 전체보기, 핵심 특징, 3D 렌더링, 규격·파츠 분석, 상황별 사용 가이드 및 목업 전시 보기
+              </p>
+            </div>
+          </div>
+          <div class="pt-4 border-t border-black/10 flex items-center justify-between text-sm font-bold text-black">
+            <span>작품 상세 보기</span>
+            <span class="transition-transform duration-300 group-hover:translate-x-1">→</span>
+          </div>
+        </button>
+      </div>
+
+      <!-- 작품 상세 뷰 영역 (선택한 1개 작품만 표시) -->
+      <div id="project-detail-view" style="display:none;" class="space-y-8">
+        <!-- 상단 작품 전환 & 목록 복귀 바 -->
+        <div class="flex flex-wrap items-center justify-between gap-3 bg-white/80 backdrop-blur-sm px-5 py-3.5 rounded-2xl border border-black/10">
+          <button
+            type="button"
+            onclick="backToWorksMenu()"
+            class="px-4 py-2 rounded-xl bg-ivory-100 hover:bg-ivory-200 border border-black/10 text-xs sm:text-sm font-bold text-black transition-all cursor-pointer"
+          >
+            ← 작품 목록으로
+          </button>
+          <div class="flex items-center gap-2">
+            <button
+              type="button"
+              id="sub-btn-project-1"
+              onclick="openProject('project-1')"
+              class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all cursor-pointer"
+            >
+              01. 공간디자인
+            </button>
+            <button
+              type="button"
+              id="sub-btn-project-2"
+              onclick="openProject('project-2')"
+              class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all cursor-pointer"
+            >
+              02. 제품디자인
+            </button>
+          </div>
+        </div>
+
+        <!-- WORK 01: 공간디자인 -->
+        <article id="project-1" style="display:none;" class="bg-white rounded-3xl p-6 sm:p-10 shadow-lg border border-black/5 space-y-8">
+          
+          <div class="flex flex-col md:flex-row md:items-end justify-between border-b border-black/10 pb-6 gap-4">
+            <div>
+              <span class="inline-block px-3 py-1 bg-black text-ivory-50 text-xs font-bold tracking-widest rounded-full mb-2">
+                PROJECT 01
+              </span>
+              <h3 class="text-2xl sm:text-3xl font-bold text-black">공간디자인 : 삼락생태공원 오픈형 전망대</h3>
+            </div>
+            <span class="text-sm text-slate-500">Spatial & Environmental Architecture Design</span>
+          </div>
+
+          <!-- 1) 판넬 전체 보기 -->
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <h4 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-black"></span> 1. 디자인 판넬 전체보기 (Full Panel Overview)
+              </h4>
+              <div class="flex items-center space-x-2">
+                <button onclick="toggleMagnifier('panel-img-1', 'lens-panel-1', 'mag-btn-panel-1')" id="mag-btn-panel-1" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-ivory-100 border border-black/10 hover:bg-ivory-200 transition-all flex items-center gap-1">
+                  🔍 돋보기 모드 켜기
+                </button>
+                <button onclick="toggleAccordion('panel-box-1', 'acc-text-panel-1', '판넬')" id="acc-text-panel-1" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-black text-ivory-50 hover:bg-slate-800 transition-all">
+                  판넬 접기 ▴
+                </button>
+              </div>
+            </div>
+
+            <div id="panel-box-1" class="transition-all duration-300 overflow-hidden">
+              <div class="rounded-2xl overflow-hidden border border-black/10 bg-ivory-50 p-2 sm:p-4 shadow-inner img-zoom-container">
+                <div id="lens-panel-1" class="img-zoom-lens"></div>
+                <img 
+                  id="panel-img-1"
+                  src="image/판넬1.jpg" 
+                  alt="공간디자인 판넬 전체" 
+                  loading="lazy"
+                  onerror="this.onerror=null; this.src='image/판넬1.png';"
+                  class="w-full h-auto rounded-xl shadow-md object-contain block mx-auto"
+                />
+              </div>
+            </div>
+          </div>
+
+          <!-- 2) 판넬 해체 및 세부 분석 -->
+          <div class="space-y-4 pt-4">
+            <h4 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-black"></span> 2. 판넬 해체 및 세부 디자인 특징 순서별 분석 (Detail Breakdown)
+            </h4>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div class="p-5 rounded-2xl bg-ivory-50 border border-black/5 space-y-2">
+                <span class="text-xs font-bold text-slate-400">STEP 01 / CONCEPT</span>
+                <h5 class="font-bold text-base text-black">자연과 어우러지는 랜드마크</h5>
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  새로운 시선을 사로잡는 수평·수직적 관람 거점 형성. 자연 생태계와의 조화로운 설계로 낙동강과 숲이 어우러진 친환경 조형성을 강조했습니다.
+                </p>
+              </div>
+
+              <div class="p-5 rounded-2xl bg-ivory-50 border border-black/5 space-y-2">
+                <span class="text-xs font-bold text-slate-400">STEP 02 / ANALYSIS</span>
+                <h5 class="font-bold text-base text-black">방문객 데이터 & 입면 분석</h5>
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  삼락생태공원 방문객 수 추이 및 성별 비중 분석 데이터를 바탕으로, 일몰과 휴식을 모두 수용할 수 있는 삼각 세그먼트 구조를 도출했습니다.
+                </p>
+              </div>
+
+              <div class="p-5 rounded-2xl bg-ivory-50 border border-black/5 space-y-2">
+                <span class="text-xs font-bold text-slate-400">STEP 03 / OBJECTIVES</span>
+                <h5 class="font-bold text-base text-black">지역 발전과 가치 창출</h5>
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  관광명소화, 자연경관 보존, 지역 경제 견인의 3대 목표를 수립하여 삼락생태공원만의 독창적인 아이덴티티를 확립했습니다.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3) 전망대 모델링 -->
+          <div class="space-y-3 pt-4 border-t border-black/10">
+            <h4 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-black"></span> 3. 전망대 모델링 (Observatory 3D Modeling)
+            </h4>
+            <div class="rounded-2xl overflow-hidden border border-black/10 bg-ivory-50 p-3 sm:p-5">
+              <img 
+                src="image/전망대 모델링.jpg" 
+                alt="삼락생태공원 전망대 모델링 입면 및 평면" 
+                loading="lazy"
+                class="w-full h-auto rounded-xl shadow-md max-h-[540px] object-contain mx-auto"
+              />
+            </div>
+            <div class="p-4 sm:p-5 rounded-xl bg-ivory-50 border border-black/5 space-y-1.5">
+              <h5 class="font-bold text-sm text-black">🏗️ 전망대 구조 및 모델링 설명</h5>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                삼각 형태로 배치된 세 개의 원형 데크와 중앙 엘리베이터 코어, 수직 기둥이 조화를 이루는 전망대 모델링입니다. 우드 마감 데크와 유리 난간을 적용해 개방감을 높이고 주변 자연경관과 시각적으로 연결되도록 구성했습니다.
+              </p>
+            </div>
+          </div>
+
+          <!-- 4) 시간대별 공간 시뮬레이션 (새벽 -> 아침 -> 점심 -> 저녘 클릭 전환) -->
+          <div class="space-y-4 pt-4 border-t border-black/10">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h4 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-black"></span> 4. 시간대별 경관 시뮬레이션 (Time-Lapse View)
+              </h4>
+              <span id="time-badge" class="px-3 py-1 bg-black text-ivory-50 text-xs font-bold rounded-full">
+                현재 시간대: 새벽 (1 / 4) · 클릭하여 다음 시간 보기
+              </span>
+            </div>
+
+            <div 
+              onclick="cycleTimeOfDay()" 
+              role="button" 
+              tabindex="0"
+              onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault(); cycleTimeOfDay();}"
+              class="rounded-2xl overflow-hidden border border-black/10 bg-ivory-50 p-2 sm:p-4 cursor-pointer group relative select-none"
+              title="클릭하면 다음 시간대 이미지로 넘어갑니다."
+            >
+              <img 
+                id="time-lapse-img"
+                src="image/새벽.jpg" 
+                alt="새벽 시간대 전망대 시뮬레이션" 
+                loading="lazy"
+                class="w-full h-auto rounded-xl shadow-lg max-h-[600px] object-contain mx-auto transition-transform duration-300 group-hover:scale-[1.01]"
+              />
+              <div class="mt-3 flex items-center justify-between text-xs text-slate-500 px-1">
+                <span id="time-progress-text">순서: 새벽 → 아침 → 점심 → 저녘</span>
+                <span class="font-semibold text-black">🖱️ 이미지를 클릭하면 다음 사진으로 전환됩니다</span>
+              </div>
+            </div>
+
+            <div id="time-desc-card" class="p-4 sm:p-5 rounded-xl bg-ivory-50 border border-black/5 space-y-1.5">
+              <h5 id="time-desc-title" class="font-bold text-sm text-black">🌅 새벽 — 잔잔한 여명과 난간 조명 연출</h5>
+              <p id="time-desc-text" class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                새벽빛이 감도는 시간대로, 난간 하단 라인 조명과 공원 산책로 조명이 은은하게 켜지며 차분하고 고요한 전망대 분위기를 연출합니다.
+              </p>
+            </div>
+          </div>
+
+          <!-- 5) 실물 목업 전시 -->
+          <div class="space-y-3 pt-4 border-t border-black/10">
+            <div class="flex items-center justify-between">
+              <h4 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-black"></span> 5. 실물 모형 전시 (Exhibition Mock-up)
+              </h4>
+              <div class="flex items-center space-x-2">
+                <button onclick="toggleMagnifier('mockup-img-1', 'lens-mockup-1', 'mag-btn-mockup-1')" id="mag-btn-mockup-1" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-ivory-100 border border-black/10 hover:bg-ivory-200 transition-all flex items-center gap-1">
+                  🔍 돋보기 모드 켜기
+                </button>
+                <button onclick="toggleAccordion('mockup-box-1', 'acc-text-mockup-1', '목업')" id="acc-text-mockup-1" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-black text-ivory-50 hover:bg-slate-800 transition-all">
+                  목업 접기 ▴
+                </button>
+              </div>
+            </div>
+
+            <div id="mockup-box-1" class="transition-all duration-300 overflow-hidden">
+              <div class="rounded-2xl overflow-hidden border border-black/10 bg-black/5 p-2 sm:p-4 img-zoom-container">
+                <div id="lens-mockup-1" class="img-zoom-lens"></div>
+                <img 
+                  id="mockup-img-1"
+                  src="image/목업1.jpg" 
+                  alt="공간디자인 목업" 
+                  loading="lazy"
+                  onerror="this.onerror=null; this.src='image/목업1.png';"
+                  class="w-full h-auto rounded-xl shadow-lg max-h-[600px] object-cover mx-auto block"
+                />
+              </div>
+              <p class="text-xs text-slate-500 text-center pt-2">▲ 삼락생태공원 오픈형 전망대 3D 렌더링 축척 모형 전시 스케일</p>
+            </div>
+          </div>
+
+        </article>
+
+        <!-- WORK 02: 제품디자인 -->
+        <article id="project-2" style="display:none;" class="bg-white rounded-3xl p-6 sm:p-10 shadow-lg border border-black/5 space-y-8">
+          
+          <div class="flex flex-col md:flex-row md:items-end justify-between border-b border-black/10 pb-6 gap-4">
+            <div>
+              <span class="inline-block px-3 py-1 bg-black text-ivory-50 text-xs font-bold tracking-widest rounded-full mb-2">
+                PROJECT 02
+              </span>
+              <h3 class="text-2xl sm:text-3xl font-bold text-black">제품디자인 : WrinkleCARE 휴대용 다목적 다리미</h3>
+            </div>
+            <span class="text-sm text-slate-500">Portable Multi-Iron Product Design</span>
+          </div>
+
+          <!-- 1) 판넬 전체 보기 -->
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <h4 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-black"></span> 1. 디자인 판넬 전체보기 (Full Panel Overview)
+              </h4>
+              <div class="flex items-center space-x-2">
+                <button onclick="toggleMagnifier('panel-img-2', 'lens-panel-2', 'mag-btn-panel-2')" id="mag-btn-panel-2" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-ivory-100 border border-black/10 hover:bg-ivory-200 transition-all flex items-center gap-1">
+                  🔍 돋보기 모드 켜기
+                </button>
+                <button onclick="toggleAccordion('panel-box-2', 'acc-text-panel-2', '판넬')" id="acc-text-panel-2" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-black text-ivory-50 hover:bg-slate-800 transition-all">
+                  판넬 접기 ▴
+                </button>
+              </div>
+            </div>
+
+            <div id="panel-box-2" class="transition-all duration-300 overflow-hidden">
+              <div class="rounded-2xl overflow-hidden border border-black/10 bg-ivory-50 p-2 sm:p-4 shadow-inner img-zoom-container">
+                <div id="lens-panel-2" class="img-zoom-lens"></div>
+                <img 
+                  id="panel-img-2"
+                  src="image/판넬2.jpg" 
+                  alt="제품디자인 판넬 전체" 
+                  loading="lazy"
+                  onerror="this.onerror=null; this.src='image/판넬2.png';"
+                  class="w-full h-auto rounded-xl shadow-md object-contain block mx-auto"
+                />
+              </div>
+            </div>
+          </div>
+
+          <!-- 2) 두 번째 판넬 직후: 제품의 핵심 특징 3가지 (아이콘 포함) -->
+          <div class="space-y-4 pt-4">
+            <h4 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-black"></span> 2. WrinkleCARE 핵심 디자인 특징 3가지
+            </h4>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div class="p-5 rounded-2xl bg-ivory-50 border border-black/5 space-y-3">
+                <div class="w-10 h-10 rounded-xl bg-black text-white flex items-center justify-center text-lg font-bold shadow-sm">⚡</div>
+                <h5 class="font-bold text-base text-black">듀얼 하이브리드 기능</h5>
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  의류 구김을 펴주는 다리미 모드와 모발을 정돈하는 스타일링 헤어 기능을 하나의 컴팩트 바디에 완벽하게 융합했습니다.
+                </p>
+              </div>
+
+              <div class="p-5 rounded-2xl bg-ivory-50 border border-black/5 space-y-3">
+                <div class="w-10 h-10 rounded-xl bg-black text-white flex items-center justify-center text-lg font-bold shadow-sm">👜</div>
+                <h5 class="font-bold text-base text-black">초경량 포터블 규격</h5>
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  여행 및 출장 시 파우치에 쏙 들어가는 30cm대 미니멀 사이즈와 인체공학적 그립 디자인으로 휴대성과 편의성을 극대화했습니다.
+                </p>
+              </div>
+
+              <div class="p-5 rounded-2xl bg-ivory-50 border border-black/5 space-y-3">
+                <div class="w-10 h-10 rounded-xl bg-black text-white flex items-center justify-center text-lg font-bold shadow-sm">✨</div>
+                <h5 class="font-bold text-base text-black">직관적 CMF 및 안전 UI</h5>
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  매트 화이트 바디에 고급스러운 골드 메탈 포인트를 더하고, 오작동 방지 슬라이더 스위치와 스팀 분사 시스템을 탑재했습니다.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3) 모델링 이미지 및 설명 + 사이즈 표기 + 파츠 설명 -->
+          <div class="space-y-6 pt-4 border-t border-black/10">
+            <h4 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-black"></span> 3. 제품 3D 모델링 및 조형 프레젠테이션
+            </h4>
+            <div class="rounded-2xl overflow-hidden border border-black/10 bg-ivory-50 p-2 sm:p-4">
+              <img 
+                src="image/렌더링.png" 
+                alt="WrinkleCARE 3D 렌더링 모델링" 
+                loading="lazy"
+                onerror="this.onerror=null; this.src='image/렌더링.jpg';"
+                class="w-full h-auto rounded-xl shadow-lg max-h-[600px] object-contain mx-auto"
+              />
+            </div>
+            <div class="p-4 rounded-xl bg-ivory-50 border border-black/5 space-y-1">
+              <h5 class="font-bold text-sm text-black">💡 디자인 디테일 설명</h5>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                본 렌더링은 상단 스팀 홀(Steam Hole) 라인과 하단 정밀 열판의 유기적인 결합 구조를 보여줍니다. 회전식 힌지 축에 적용된 매트 골드 피니시는 고급 감성을 전달하며, 사용자의 손에 닿는 곡면부의 부드러운 파지감을 고려해 설계되었습니다.
+              </p>
+            </div>
+
+            <!-- 사이즈 표기 (사이즈1.jpg, 사이즈2.jpg 가로 정렬 + 아이콘 포함 설명) -->
+            <div class="space-y-4 pt-4 border-t border-black/10">
+              <h5 class="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-black"></span> 제품 규격 및 개방 각도 (Dimensions & Angle)
+              </h5>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="rounded-2xl overflow-hidden border border-black/10 bg-ivory-50 p-3 sm:p-4 flex items-center justify-center">
+                  <img 
+                    src="image/사이즈1.jpg" 
+                    alt="제품 치수 30cm 3cm 4cm" 
+                    loading="lazy"
+                    class="w-full h-auto max-h-[340px] object-contain rounded-xl"
+                  />
+                </div>
+                <div class="rounded-2xl overflow-hidden border border-black/10 bg-ivory-50 p-3 sm:p-4 flex items-center justify-center">
+                  <img 
+                    src="image/사이즈2.jpg" 
+                    alt="제품 열판 개방 각도 15도" 
+                    loading="lazy"
+                    class="w-full h-auto max-h-[340px] object-contain rounded-xl"
+                  />
+                </div>
+              </div>
+              <div class="p-4 sm:p-5 rounded-xl bg-ivory-50 border border-black/5 space-y-1.5">
+                <h6 class="font-bold text-sm text-black">📐 사이즈 및 구조 비율 설명</h6>
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  전체 길이 30cm, 헤드 폭 3cm, 바디 두께 4cm의 컴팩트한 비율로 제작되어 파우치 수납과 한 손 조작이 용이하며, 최대 15° 개방 각도를 통해 두꺼운 원단이나 모발을 안정적으로 감싸고 스타일링할 수 있습니다.
+                </p>
+              </div>
+            </div>
+
+            <!-- 파츠 설명 (파츠1.jpg, 파츠2.jpg, 파츠3.jpg 가로 정렬 + 이미지 밑 아이콘 포함 설명) -->
+            <div class="space-y-4 pt-4 border-t border-black/10">
+              <h5 class="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-black"></span> 주요 파츠 디테일 분석 (Parts Breakdown)
+              </h5>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- 파츠1 -->
+                <div class="bg-ivory-50 rounded-2xl border border-black/5 overflow-hidden flex flex-col justify-between">
+                  <div>
+                    <div class="aspect-[4/3] overflow-hidden bg-white border-b border-black/5 p-2 flex items-center justify-center">
+                      <img 
+                        src="image/파츠1.jpg" 
+                        alt="파츠1 스위치 및 버튼" 
+                        loading="lazy"
+                        class="w-full h-full object-contain"
+                      />
+                    </div>
+                    <div class="p-5 space-y-2">
+                      <h6 class="font-bold text-sm sm:text-base text-black">🎛️ 조작 스위치 및 원형 버튼</h6>
+                      <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        슬라이드형 조작부와 원형 버튼을 직관적으로 배치하여 온도 조절 및 스팀 기능을 손가락만으로 빠르고 정확하게 제어할 수 있습니다.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 파츠2 -->
+                <div class="bg-ivory-50 rounded-2xl border border-black/5 overflow-hidden flex flex-col justify-between">
+                  <div>
+                    <div class="aspect-[4/3] overflow-hidden bg-white border-b border-black/5 p-2 flex items-center justify-center">
+                      <img 
+                        src="image/파츠2.jpg" 
+                        alt="파츠2 슬라이더 잠금 및 모드 제어" 
+                        loading="lazy"
+                        class="w-full h-full object-contain"
+                      />
+                    </div>
+                    <div class="p-5 space-y-2">
+                      <h6 class="font-bold text-sm sm:text-base text-black">🔒 슬라이더 잠금 및 모드 전환</h6>
+                      <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        촉각적 홈이 적용된 그레이 슬라이더로 휴대 시 불필요한 작동을 방지하고, 사용 목적에 따라 모드를 명확히 구분할 수 있도록 설계했습니다.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 파츠3 -->
+                <div class="bg-ivory-50 rounded-2xl border border-black/5 overflow-hidden flex flex-col justify-between">
+                  <div>
+                    <div class="aspect-[4/3] overflow-hidden bg-white border-b border-black/5 p-2 flex items-center justify-center">
+                      <img 
+                        src="image/파츠3.jpg" 
+                        alt="파츠3 열판 및 스팀 노즐 구조" 
+                        loading="lazy"
+                        class="w-full h-full object-contain"
+                      />
+                    </div>
+                    <div class="p-5 space-y-2">
+                      <h6 class="font-bold text-sm sm:text-base text-black">💨 열판·스팀 홀 및 인체공학 넥 라인</h6>
+                      <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        상단 스팀 홀 라인과 하단 메쉬·열판 구조, 그리고 여유 있는 넥 공간이 결합되어 열 분산과 손목 부담 완화를 동시에 구현했습니다.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4) 사용 종류 이미지 및 설명 (사용1.jpg, 사용2.jpg, 사용3.jpg) -->
+          <div class="space-y-4 pt-4 border-t border-black/10">
+            <h4 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-black"></span> 4. 상황별 실사용 가이드 (How to Use)
+            </h4>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <!-- 사용1 -->
+              <div class="bg-ivory-50 rounded-2xl border border-black/5 overflow-hidden flex flex-col justify-between">
+                <div>
+                  <div class="aspect-[4/3] overflow-hidden bg-black/5">
+                    <img 
+                      src="image/사용1.jpg" 
+                      alt="헤어 스타일링 사용" 
+                      loading="lazy"
+                      onerror="this.onerror=null; this.src='image/사용1.png';"
+                      class="w-full h-full object-cover" 
+                    />
+                  </div>
+                  <div class="p-5 space-y-2">
+                    <span class="inline-block px-2.5 py-1 bg-black text-ivory-50 text-[10px] font-bold rounded-full">MODE 01</span>
+                    <h5 class="font-bold text-base text-black">헤어 스타일링 케어</h5>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                      외출 전 빠른 머리 정돈과 스트레이트 세팅이 필요할 때, 헤어 전용 열판 모드로 전환하여 손쉽게 스타일을 완성합니다.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 사용2 -->
+              <div class="bg-ivory-50 rounded-2xl border border-black/5 overflow-hidden flex flex-col justify-between">
+                <div>
+                  <div class="aspect-[4/3] overflow-hidden bg-black/5">
+                    <img 
+                      src="image/사용2.jpg" 
+                      alt="자켓 의류 다림질" 
+                      loading="lazy"
+                      onerror="this.onerror=null; this.src='image/사용2.png';"
+                      class="w-full h-full object-cover" 
+                    />
+                  </div>
+                  <div class="p-5 space-y-2">
+                    <span class="inline-block px-2.5 py-1 bg-black text-ivory-50 text-[10px] font-bold rounded-full">MODE 02</span>
+                    <h5 class="font-bold text-base text-black">정장 및 아우터 건식 다림질</h5>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                      옷걸이에 걸린 상태의 정장 자켓과 소매 라인의 구김을 플랫 열판으로 간편하게 밀어내어 깔끔한 실루엣을 유지합니다.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 사용3 -->
+              <div class="bg-ivory-50 rounded-2xl border border-black/5 overflow-hidden flex flex-col justify-between">
+                <div>
+                  <div class="aspect-[4/3] overflow-hidden bg-black/5">
+                    <img 
+                      src="image/사용3.jpg" 
+                      alt="티셔츠 스팀 다림질" 
+                      loading="lazy"
+                      onerror="this.onerror=null; this.src='image/사용3.png';"
+                      class="w-full h-full object-cover" 
+                    />
+                  </div>
+                  <div class="p-5 space-y-2">
+                    <span class="inline-block px-2.5 py-1 bg-black text-ivory-50 text-[10px] font-bold rounded-full">MODE 03</span>
+                    <h5 class="font-bold text-base text-black">티셔츠 강력 스팀 케어</h5>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                      버튼식 고온 미세 스팀을 분사하여 면 티셔츠와 일상복의 깊은 주름을 자극 없이 부드럽고 빠르게 펴줍니다.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5) 실물 목업 전시 -->
+          <div class="space-y-3 pt-4 border-t border-black/10">
+            <div class="flex items-center justify-between">
+              <h4 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-black"></span> 5. 실물 목업 전시 (Exhibition Mock-up)
+              </h4>
+              <div class="flex items-center space-x-2">
+                <button onclick="toggleMagnifier('mockup-img-2', 'lens-mockup-2', 'mag-btn-mockup-2')" id="mag-btn-mockup-2" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-ivory-100 border border-black/10 hover:bg-ivory-200 transition-all flex items-center gap-1">
+                  🔍 돋보기 모드 켜기
+                </button>
+                <button onclick="toggleAccordion('mockup-box-2', 'acc-text-mockup-2', '목업')" id="acc-text-mockup-2" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-black text-ivory-50 hover:bg-slate-800 transition-all">
+                  목업 접기 ▴
+                </button>
+              </div>
+            </div>
+
+            <div id="mockup-box-2" class="transition-all duration-300 overflow-hidden">
+              <div class="rounded-2xl overflow-hidden border border-black/10 bg-black/5 p-2 sm:p-4 img-zoom-container">
+                <div id="lens-mockup-2" class="img-zoom-lens"></div>
+                <img 
+                  id="mockup-img-2"
+                  src="image/목업2.jpg" 
+                  alt="제품디자인 목업 전시" 
+                  loading="lazy"
+                  onerror="this.onerror=null; this.src='image/목업2.png';"
+                  class="w-full h-auto rounded-xl shadow-lg max-h-[650px] object-contain mx-auto block"
+                />
+              </div>
+              <p class="text-xs text-slate-500 text-center pt-2">▲ WrinkleCARE 실물 목업 전시 (화이트 & 실버 2종 컬러 베리에이션)</p>
+            </div>
+          </div>
+
+        </article>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="w-full border-t border-black/10 bg-ivory-200/50 py-8 px-6 text-center text-xs text-slate-600">
+    <p>© DESIGNER PORTFOLIO. ALL RIGHTS RESERVED.</p>
+  </footer>
+
+  <!-- ================= FIREBASE GUESTBOOK SCRIPT ================= -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+    import { getFirestore, collection, addDoc, doc, updateDoc, deleteDoc, query, orderBy, onSnapshot } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBPJaP0e7XA5suPv6_ivYbNKLM78fLl9kY",
+      authDomain: "project3-2356f.firebaseapp.com",
+      projectId: "project3-2356f",
+      storageBucket: "project3-2356f.firebasestorage.app",
+      messagingSenderId: "516715299518",
+      appId: "1:516715299518:web:85a07f2edfbd12b784d4ef",
+      measurementId: "G-SSLR6QYJBR"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    let commentsCache = [];
+    let editingCommentId = null;
+
+    window.submitComment = async function(event) {
+      event.preventDefault();
+
+      const author = document.getElementById('comment-author').value.trim();
+      const text = document.getElementById('comment-text').value.trim();
+      const submitBtn = document.getElementById('btn-submit-comment');
+
+      submitBtn.disabled = true;
+      submitBtn.innerText = "등록 중...";
+
+      const dateStr = new Date().toLocaleDateString() + ' ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+      try {
+        await addDoc(collection(db, "guestbook"), {
+          author: author,
+          text: text,
+          date: dateStr,
+          createdAt: Date.now()
+        });
+
+        document.getElementById('comment-form').reset();
+      } catch (err) {
+        alert("댓글 저장 중 오류가 발생했습니다: " + err.message);
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerText = "댓글 등록하기";
+      }
+    };
+
+    window.startEditComment = function(docId) {
+      editingCommentId = docId;
+      renderCommentsList();
+      const inputEl = document.getElementById(`edit-input-${docId}`);
+      if (inputEl) {
+        inputEl.focus();
+      }
+    };
+
+    window.cancelEditComment = function() {
+      editingCommentId = null;
+      renderCommentsList();
+    };
+
+    window.saveEditComment = async function(docId) {
+      const inputEl = document.getElementById(`edit-input-${docId}`);
+      if (!inputEl) return;
+
+      const updatedText = inputEl.value.trim();
+      if (!updatedText) {
+        alert("댓글 내용을 입력해주세요.");
+        return;
+      }
+
+      const editedDateStr = new Date().toLocaleDateString() + ' ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) + ' (수정됨)';
+
+      try {
+        const docRef = doc(db, "guestbook", docId);
+        await updateDoc(docRef, {
+          text: updatedText,
+          date: editedDateStr,
+          updatedAt: Date.now()
+        });
+        editingCommentId = null;
+      } catch (err) {
+        alert("댓글 수정 중 오류가 발생했습니다: " + err.message);
+      }
+    };
+
+    window.deleteComment = async function(docId) {
+      const confirmed = confirm("이 댓글을 삭제하시겠습니까?");
+      if (!confirmed) return;
+
+      try {
+        await deleteDoc(doc(db, "guestbook", docId));
+        if (editingCommentId === docId) {
+          editingCommentId = null;
+        }
+      } catch (err) {
+        alert("댓글 삭제 중 오류가 발생했습니다: " + err.message);
+      }
+    };
+
+    const commentListEl = document.getElementById('comment-list');
+
+    function renderCommentsList() {
+      if (!commentsCache.length) {
+        commentListEl.innerHTML = `<p class="text-xs text-slate-400 text-center py-6">아직 등록된 메시지가 없습니다. 첫 번째 응원의 메시지를 남겨주세요!</p>`;
+        return;
+      }
+
+      let html = '';
+      commentsCache.forEach((item) => {
+        const docId = item.id;
+        const data = item.data;
+        const safeAuthor = escapeHtml(data.author || '익명');
+        const safeDate = escapeHtml(data.date || '');
+        const rawText = data.text || '';
+        const safeText = escapeHtml(rawText).replace(/\n/g, '<br/>');
+        const isEditing = editingCommentId === docId;
+
+        html += `
+          <div class="p-4 rounded-2xl bg-ivory-50 border border-black/5 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="font-bold text-sm text-black">${safeAuthor}</span>
+                <span class="text-[11px] text-slate-400">${safeDate}</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onclick="startEditComment('${docId}')"
+                  class="px-2.5 py-1 text-[11px] font-semibold rounded-lg border border-black/15 bg-white text-slate-700 hover:bg-black hover:text-ivory-50 transition-all cursor-pointer"
+                >
+                  수정
+                </button>
+                <button
+                  type="button"
+                  onclick="deleteComment('${docId}')"
+                  class="px-2.5 py-1 text-[11px] font-semibold rounded-lg border border-red-200 bg-white text-red-600 hover:bg-red-600 hover:text-white transition-all cursor-pointer"
+                >
+                  삭제
+                </button>
+              </div>
+            </div>
+            ${
+              isEditing
+                ? `
+                  <div class="space-y-2 pt-1">
+                    <textarea
+                      id="edit-input-${docId}"
+                      rows="3"
+                      class="w-full px-3.5 py-2 rounded-xl border border-black/20 bg-white focus:outline-none focus:border-black text-xs sm:text-sm resize-none"
+                    >${escapeHtml(rawText)}</textarea>
+                    <div class="flex justify-end gap-1.5">
+                      <button
+                        type="button"
+                        onclick="cancelEditComment()"
+                        class="px-3 py-1.5 text-xs font-semibold rounded-lg border border-black/15 bg-white text-slate-600 hover:bg-ivory-100 transition-all cursor-pointer"
+                      >
+                        취소
+                      </button>
+                      <button
+                        type="button"
+                        onclick="saveEditComment('${docId}')"
+                        class="px-3.5 py-1.5 text-xs font-semibold rounded-lg bg-black text-ivory-50 hover:bg-slate-800 transition-all cursor-pointer"
+                      >
+                        저장
+                      </button>
+                    </div>
+                  </div>
+                `
+                : `<p class="text-xs sm:text-sm text-slate-700 leading-relaxed break-keep">${safeText}</p>`
+            }
+          </div>
+        `;
+      });
+
+      commentListEl.innerHTML = html;
+    }
+
+    const q = query(collection(db, "guestbook"), orderBy("createdAt", "desc"));
+
+    onSnapshot(q, (snapshot) => {
+      commentsCache = [];
+      snapshot.forEach((docSnap) => {
+        commentsCache.push({
+          id: docSnap.id,
+          data: docSnap.data()
+        });
+      });
+      renderCommentsList();
+    }, (error) => {
+      commentListEl.innerHTML = `<p class="text-xs text-slate-400 text-center py-4">댓글 목록을 불러올 수 없습니다. (Firestore 보안 규칙을 확인해주세요)</p>`;
+    });
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+  </script>
+
+  <!-- ================= OTHER INTERACTION SCRIPTS ================= -->
+  <script>
+    // 4번 시간대별 시뮬레이션 데이터 (새벽 -> 아침 -> 점심 -> 저녘)
+    const timeLapseSlides = [
+      {
+        label: '새벽',
+        src: 'image/새벽.jpg',
+        title: '🌅 새벽 — 잔잔한 여명과 난간 조명 연출',
+        desc: '새벽빛이 감도는 시간대로, 난간 하단 라인 조명과 공원 산책로 조명이 은은하게 켜지며 차분하고 고요한 전망대 분위기를 연출합니다.'
+      },
+      {
+        label: '아침',
+        src: 'image/아침.jpg',
+        title: '🌤️ 아침 — 맑은 하늘과 생태공원 조망',
+        desc: '상쾌한 아침 햇살 아래 나무와 데크의 색감이 선명하게 드러나며, 공원을 찾은 방문객들이 쾌적하게 조망을 즐길 수 있는 시간대입니다.'
+      },
+      {
+        label: '점심',
+        src: 'image/오후.jpg',
+        title: '☀️ 점심 — 따뜻한 자연광과 입체적 그림자',
+        desc: '밝은 빛과 길어진 그림자가 전망대 기둥과 데크에 입체감을 더하며, 수변과 숲의 풍경을 넓고 탁 트이게 감상할 수 있습니다.'
+      },
+      {
+        label: '저녘',
+        src: 'image/저녘.jpg',
+        title: '🌇 저녘 — 노을빛 스카이라인과 야간 조명',
+        desc: '해 질 녘 붉고 보랏빛 하늘과 함께 코어 및 난간 조명이 돋보이며, 삼락생태공원의 석양과 야경을 감상하기 가장 좋은 시간대입니다.'
+      }
+    ];
+
+    let currentTimeIndex = 0;
+
+    function cycleTimeOfDay() {
+      currentTimeIndex = (currentTimeIndex + 1) % timeLapseSlides.length;
+      const item = timeLapseSlides[currentTimeIndex];
+
+      const imgEl = document.getElementById('time-lapse-img');
+      const badgeEl = document.getElementById('time-badge');
+      const titleEl = document.getElementById('time-desc-title');
+      const textEl = document.getElementById('time-desc-text');
+
+      if (imgEl) {
+        imgEl.src = item.src;
+        imgEl.alt = `${item.label} 시간대 전망대 시뮬레이션`;
+      }
+      if (badgeEl) {
+        badgeEl.textContent = `현재 시간대: ${item.label} (${currentTimeIndex + 1} / ${timeLapseSlides.length}) · 클릭하여 다음 시간 보기`;
+      }
+      if (titleEl) {
+        titleEl.textContent = item.title;
+      }
+      if (textEl) {
+        textEl.textContent = item.desc;
+      }
+    }
+
+    function backToWorksMenu() {
+      const menuEl = document.getElementById('works-menu');
+      const detailEl = document.getElementById('project-detail-view');
+      const p1 = document.getElementById('project-1');
+      const p2 = document.getElementById('project-2');
+
+      if (menuEl) menuEl.style.display = 'grid';
+      if (detailEl) detailEl.style.display = 'none';
+      if (p1) p1.style.display = 'none';
+      if (p2) p2.style.display = 'none';
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openProject(projectId) {
+      const menuEl = document.getElementById('works-menu');
+      const detailEl = document.getElementById('project-detail-view');
+      const p1 = document.getElementById('project-1');
+      const p2 = document.getElementById('project-2');
+      const btn1 = document.getElementById('sub-btn-project-1');
+      const btn2 = document.getElementById('sub-btn-project-2');
+
+      if (menuEl) menuEl.style.display = 'none';
+      if (detailEl) detailEl.style.display = 'block';
+
+      if (p1) p1.style.display = projectId === 'project-1' ? 'block' : 'none';
+      if (p2) p2.style.display = projectId === 'project-2' ? 'block' : 'none';
+
+      const activeClass = "px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-black bg-black text-ivory-50 transition-all cursor-pointer";
+      const inactiveClass = "px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-black/15 bg-white text-slate-700 hover:border-black transition-all cursor-pointer";
+
+      if (btn1) btn1.className = projectId === 'project-1' ? activeClass : inactiveClass;
+      if (btn2) btn2.className = projectId === 'project-2' ? activeClass : inactiveClass;
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function switchTab(tabName) {
+      const tabs = document.querySelectorAll('.tab-content');
+      tabs.forEach(tab => tab.classList.remove('active'));
+
+      const activeTab = document.getElementById('tab-' + tabName);
+      if (activeTab) {
+        activeTab.classList.add('active');
+      }
+
+      const btnAbout = document.getElementById('btn-about');
+      const btnWorks = document.getElementById('btn-works');
+
+      if (tabName === 'about') {
+        btnAbout.className = "px-4 py-2 rounded-full transition-all duration-300 border border-black bg-black text-ivory-50 shadow-sm";
+        btnWorks.className = "px-4 py-2 rounded-full transition-all duration-300 border border-transparent hover:border-black/30 text-slate-700";
+      } else {
+        btnWorks.className = "px-4 py-2 rounded-full transition-all duration-300 border border-black bg-black text-ivory-50 shadow-sm";
+        btnAbout.className = "px-4 py-2 rounded-full transition-all duration-300 border border-transparent hover:border-black/30 text-slate-700";
+        backToWorksMenu();
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleAccordion(boxId, btnId, label) {
+      const box = document.getElementById(boxId);
+      const btn = document.getElementById(btnId);
+      
+      if (box.style.display === 'none') {
+        box.style.display = 'block';
+        btn.innerHTML = `${label} 접기 ▴`;
+      } else {
+        box.style.display = 'none';
+        btn.innerHTML = `${label} 펼치기 ▾`;
+      }
+    }
+
+    const activeMagnifiers = {};
+
+    function toggleMagnifier(imgId, lensId, btnId) {
+      const img = document.getElementById(imgId);
+      const container = img.parentElement;
+      const lens = document.getElementById(lensId);
+      const btn = document.getElementById(btnId);
+
+      if (!activeMagnifiers[imgId]) {
+        activeMagnifiers[imgId] = true;
+        btn.innerHTML = '✨ 돋보기 끄기';
+        btn.className = "px-3 py-1.5 text-xs font-semibold rounded-lg bg-black text-ivory-50 transition-all flex items-center gap-1";
+        lens.style.display = 'block';
+
+        setupZoom(img, container, lens);
+      } else {
+        activeMagnifiers[imgId] = false;
+        btn.innerHTML = '🔍 돋보기 모드 켜기';
+        btn.className = "px-3 py-1.5 text-xs font-semibold rounded-lg bg-ivory-100 border border-black/10 hover:bg-ivory-200 transition-all flex items-center gap-1";
+        lens.style.display = 'none';
+
+        removeZoom(img, container, lens);
+      }
+    }
+
+    function setupZoom(img, container, lens) {
+      const zoom = 2.5;
+
+      function moveLens(e) {
+        if (!activeMagnifiers[img.id]) return;
+        e.preventDefault();
+        const pos = getCursorPos(e);
+        let x = pos.x;
+        let y = pos.y;
+
+        const lensRadius = lens.offsetWidth / 2;
+        if (x > img.width - lensRadius) x = img.width - lensRadius;
+        if (x < lensRadius) x = lensRadius;
+        if (y > img.height - lensRadius) y = img.height - lensRadius;
+        if (y < lensRadius) y = lensRadius;
+
+        lens.style.left = (x - lensRadius) + "px";
+        lens.style.top = (y - lensRadius) + "px";
+
+        lens.style.backgroundImage = `url('${img.src}')`;
+        lens.style.backgroundSize = `${img.width * zoom}px ${img.height * zoom}px`;
+        lens.style.backgroundPosition = `-${(x * zoom) - lensRadius}px -${(y * zoom) - lensRadius}px`;
+      }
+
+      function getCursorPos(e) {
+        const rect = img.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        return { x: x, y: y };
+      }
+
+      container.onmousemove = moveLens;
+      lens.onmousemove = moveLens;
+    }
+
+    function removeZoom(img, container, lens) {
+      container.onmousemove = null;
+      lens.onmousemove = null;
+      if (lens) lens.style.display = 'none';
+    }
+  </script>
+
+</body>
+</html>
